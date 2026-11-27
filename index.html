@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Super Mario Run</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <h1>Super Mario Run 🍄</h1>
+
+    <div class="game">
+
+        <div class="score">
+            Pontos: <span id="score">0</span>
+        </div>
+
+        <img
+            src="img/clouds.png"
+            class="clouds"
+            alt="Nuvens"
+        >
+
+        <img
+            src="img/mario.gif"
+            class="mario"
+            alt="Mario"
+        >
+
+        <div class="obstacles"></div>
+
+        <div class="game-over">
+
+            <img
+                src="img/game-over.png"
+                alt="Game Over"
+            >
+
+            <button onclick="reiniciar()">
+                Jogar novamente
+            </button>
+
+        </div>
+
+    </div>
+
+    <p>Pressione ESPAÇO ou clique para pular!</p>
+
+</body>
+</html>

@@ -1,0 +1,157 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #87CEEB;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+h1 {
+    margin: 20px;
+    color: #222;
+}
+
+.game {
+    width: 96vw;
+    height: 72vh;
+    min-height: 400px;
+    margin: 20px auto;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(#87CEEB, #E0F6FF);
+    border-bottom: 14px solid #228B22;
+}
+
+.clouds {
+    position: absolute;
+    width: 180px;
+    height: auto;
+    top: 30px;
+    right: -200px;
+    animation: nuvens 15s infinite linear;
+}
+
+.mario {
+    position: absolute;
+    width: 95px;
+    height: auto;
+    bottom: 0;
+    left: 70px;
+    z-index: 3;
+    will-change: bottom;
+}
+
+.obstacles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.pipe {
+    position: absolute;
+    width: 65px;
+    bottom: 0;
+    left: 100%;
+    object-fit: fill;
+    animation: moverPipe var(--velocidade) linear forwards;
+}
+
+@keyframes moverPipe {
+    from {
+        left: 100%;
+    }
+
+    to {
+        left: -100px;
+    }
+}
+
+@keyframes nuvens {
+    from {
+        right: -200px;
+    }
+
+    to {
+        right: 100%;
+    }
+}
+
+.score {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    font-size: 25px;
+    font-weight: bold;
+    z-index: 5;
+}
+
+.game-over {
+    display: none;
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    z-index: 10;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.game-over img {
+    width: 180px;
+    max-width: 70%;
+    max-height: 120px;
+    object-fit: contain;
+}
+
+.game-over button {
+    padding: 12px 25px;
+    cursor: pointer;
+    background: #ffcc00;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.game-over button:hover {
+    background: #ffaa00;
+}
+
+p {
+    margin: 20px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+@media (max-width: 600px) {
+    .game {
+        width: 100%;
+        height: 70vh;
+        margin: 0;
+    }
+
+    .mario {
+        width: 75px;
+        left: 25px;
+    }
+
+    .pipe {
+        width: 55px;
+    }
+
+    p {
+        font-size: 15px;
+    }
+
+    .score {
+        font-size: 18px;
+    }
+}
